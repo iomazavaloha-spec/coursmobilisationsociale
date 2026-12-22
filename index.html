@@ -3,1418 +3,1437 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0a0806">
-<title>La Mobilisation Sociale dans la Communication</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0d0d0d">
+<title>La mobilisation sociale — Cours de 1ʳᵉ année</title>
 <style>
   :root {
-    --bg-deep: #0a0806;
-    --bg: #12100d;
-    --bg-card: #1a1613;
-    --bg-input: #0f0d0b;
-    --copper-1: #b87333;
-    --copper-2: #d4956a;
-    --copper-3: #e8a87c;
-    --copper-glow: rgba(212, 149, 106, 0.35);
-    --text: #f0e4d7;
-    --text-dim: #a89787;
-    --text-muted: #7a6b5f;
-    --border: #33261c;
-    --border-hi: #4a3728;
-    --accent: #6bc47a;
+    --bg: #0d0d0d;
+    --bg-card: #161616;
+    --bg-elevated: #1e1e1e;
+    --bg-hover: #242424;
+    --gold: #d4af37;
+    --gold-bright: #f0d97a;
+    --gold-dim: #9a7b2e;
+    --gold-glow: rgba(212, 175, 55, 0.15);
+    --text: #e6e6e6;
+    --text-muted: #9a9a9a;
+    --text-dim: #6b6b6b;
+    --border: #2a2a2a;
+    --border-gold: rgba(212, 175, 55, 0.28);
+    --success: #6fbf73;
+    --warn: #e0a84a;
+    --danger: #e05a5a;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-  html, body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
   body {
-    font-family: 'Rajdhani', sans-serif;
-    font-weight: 500;
-    background:
-      radial-gradient(circle at 20% 0%, rgba(184, 115, 51, 0.12) 0%, transparent 45%),
-      radial-gradient(circle at 80% 100%, rgba(212, 149, 106, 0.08) 0%, transparent 50%),
-      var(--bg-deep);
-    min-height: 100vh;
-    min-height: 100dvh;
-    padding: 24px 16px;
-    padding-left: max(16px, env(safe-area-inset-left));
-    padding-right: max(16px, env(safe-area-inset-right));
-    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
     color: var(--text);
-    letter-spacing: 0.2px;
     line-height: 1.7;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(212,175,55,0.06), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(212,175,55,0.04), transparent 55%);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
     overflow-x: hidden;
   }
 
-  /* ============ BOUTON TOC FIXE ============ */
-  .toc-button {
-    position: fixed;
-    top: max(16px, calc(env(safe-area-inset-top) + 8px));
-    left: max(16px, calc(env(safe-area-inset-left) + 8px));
-    z-index: 200;
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, var(--copper-1), var(--copper-2));
-    border: 2px solid var(--copper-3);
-    color: #0a0806;
-    cursor: pointer;
-    box-shadow:
-      0 4px 20px rgba(184, 115, 51, 0.5),
-      0 0 0 1px rgba(0, 0, 0, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.25s ease;
-    touch-action: manipulation;
-  }
+  button { font-family: inherit; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 
-  .toc-button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 6px 26px rgba(212, 149, 106, 0.65);
-  }
+  .layout { display: flex; min-height: 100vh; }
 
-  .toc-button:active { transform: scale(0.98); }
-
-  .toc-button svg {
-    width: 22px;
-    height: 22px;
-    stroke: #0a0806;
-    stroke-width: 3;
-    stroke-linecap: round;
-  }
-
-  /* ============ OVERLAY ============ */
-  .toc-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    z-index: 250;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-
-  .toc-overlay.show {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  /* ============ DRAWER TOC ============ */
-  .toc-drawer {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 340px;
-    max-width: 88vw;
-    height: 100vh;
-    height: 100dvh;
-    background: var(--bg);
-    border-right: 2px solid var(--copper-1);
-    box-shadow: 12px 0 40px rgba(0, 0, 0, 0.7);
-    z-index: 300;
-    transform: translateX(-100%);
-    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    display: flex;
-    flex-direction: column;
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-
-  .toc-drawer.open { transform: translateX(0); }
-
-  .toc-drawer::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--copper-3), var(--copper-2), transparent);
-    box-shadow: 0 0 10px var(--copper-glow);
-  }
-
-  .drawer-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 22px 18px 22px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .drawer-title {
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--copper-2);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .drawer-title::before {
-    content: '';
-    width: 4px; height: 14px;
-    background: var(--copper-2);
-    border-radius: 2px;
-    box-shadow: 0 0 8px var(--copper-glow);
-  }
-
-  .drawer-close {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: 300px;
     background: var(--bg-card);
-    border: 1px solid var(--border-hi);
-    color: var(--text-dim);
-    font-size: 16px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    touch-action: manipulation;
-  }
-
-  .drawer-close:hover {
-    background: var(--copper-1);
-    color: #0a0806;
-    border-color: var(--copper-2);
-  }
-
-  .drawer-nav {
-    flex: 1;
+    border-right: 1px solid var(--border);
+    padding: 28px 18px 100px;
     overflow-y: auto;
-    padding: 14px 0;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .drawer-nav::-webkit-scrollbar { width: 6px; }
-  .drawer-nav::-webkit-scrollbar-track { background: transparent; }
-  .drawer-nav::-webkit-scrollbar-thumb {
-    background: var(--copper-1);
-    border-radius: 3px;
-  }
-
-  .drawer-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 22px;
-    text-decoration: none;
-    color: var(--text-dim);
-    font-size: 14.5px;
-    font-weight: 500;
-    border-left: 3px solid transparent;
-    transition: all 0.2s;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-
-  .drawer-item:hover {
-    background: var(--bg-card);
-    color: var(--copper-3);
-    border-left-color: var(--copper-1);
-  }
-
-  .drawer-item.active {
-    background: var(--bg-card);
-    color: var(--copper-3);
-    border-left-color: var(--copper-3);
-    font-weight: 600;
-  }
-
-  .drawer-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--copper-1);
-    font-weight: 700;
-    flex-shrink: 0;
-    min-width: 24px;
-  }
-
-  .drawer-item.active .drawer-num { color: var(--copper-3); }
-
-  .drawer-label {
-    flex: 1;
-    line-height: 1.35;
-  }
-
-  .drawer-footer {
-    padding: 16px 22px;
-    border-top: 1px solid var(--border);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    color: var(--text-muted);
-    letter-spacing: 0.5px;
-    text-align: center;
-  }
-
-  /* ============ CONTAINER ============ */
-  .container {
-    max-width: 880px;
-    margin: 0 auto;
-    background: var(--bg);
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    box-shadow:
-      0 0 0 1px rgba(184, 115, 51, 0.05),
-      0 30px 80px rgba(0, 0, 0, 0.6),
-      0 0 60px rgba(184, 115, 51, 0.08);
-    padding: 44px 40px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .container::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--copper-2), var(--copper-3), var(--copper-2), transparent);
-    opacity: 0.7;
-  }
-
-  /* ============ PAGES ============ */
-  .page {
-    display: none;
-  }
-
-  .page.active {
-    display: block;
-    animation: pageFadeIn 0.35s ease;
-  }
-
-  @keyframes pageFadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ============ HEADER (page 1 uniquement) ============ */
-  .doc-header {
-    text-align: center;
-    margin-bottom: 40px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .doc-tag {
-    display: inline-block;
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 600;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--copper-2);
-    background: var(--bg-card);
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: 1px solid var(--border-hi);
-    margin-bottom: 20px;
-  }
-
-  h1 {
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 900;
-    font-size: 32px;
-    letter-spacing: 2px;
-    line-height: 1.25;
-    background: linear-gradient(135deg, var(--copper-2), var(--copper-3), var(--copper-1));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    filter: drop-shadow(0 0 20px var(--copper-glow));
-    margin-bottom: 14px;
-  }
-
-  .doc-subtitle {
-    color: var(--text-muted);
-    font-size: 14px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-
-  /* ============ SECTIONS ============ */
-  h2 {
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: 1.5px;
-    color: var(--copper-2);
-    margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  h2 .num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--copper-1);
-    background: var(--bg-card);
-    padding: 3px 10px;
-    border-radius: 6px;
-    border: 1px solid var(--border-hi);
-    flex-shrink: 0;
-  }
-
-  h3 {
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 600;
-    font-size: 13.5px;
-    letter-spacing: 1.5px;
-    color: var(--copper-3);
-    margin: 26px 0 12px 0;
-    text-transform: uppercase;
-  }
-
-  p {
-    margin-bottom: 14px;
-    color: var(--text-dim);
-    font-size: 15.5px;
-  }
-
-  p strong { color: var(--copper-3); font-weight: 600; }
-
-  .definition {
-    background: var(--bg-card);
-    border-left: 4px solid var(--copper-2);
-    border-radius: 0 10px 10px 0;
-    padding: 18px 22px;
-    margin: 20px 0;
-  }
-
-  .definition::before {
-    content: 'DÉFINITION';
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: var(--copper-2);
-    display: block;
-    margin-bottom: 8px;
-  }
-
-  .definition p {
-    color: var(--text);
-    font-size: 15px;
-    margin-bottom: 0;
-    font-weight: 500;
-  }
-
-  .key-points {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-    margin: 20px 0;
-  }
-
-  .key-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-hi);
-    border-radius: 10px;
-    padding: 16px 18px;
-    transition: all 0.2s;
-  }
-
-  .key-card:hover {
-    border-color: var(--copper-2);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(184, 115, 51, 0.15);
-  }
-
-  .key-card .icon { font-size: 22px; margin-bottom: 8px; display: block; }
-
-  .key-card .title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: var(--copper-2);
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-
-  .key-card .desc {
-    font-size: 13.5px;
-    color: var(--text-dim);
-    line-height: 1.55;
-    margin: 0;
-  }
-
-  .example {
-    background: linear-gradient(135deg, rgba(184, 115, 51, 0.08), rgba(212, 149, 106, 0.04));
-    border: 1px solid var(--border-hi);
-    border-radius: 10px;
-    padding: 18px 22px;
-    margin: 20px 0;
-  }
-
-  .example::before {
-    content: '💡 EXEMPLE CONCRET';
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    font-size: 9.5px;
-    letter-spacing: 2px;
-    color: var(--copper-2);
-    display: block;
-    margin-bottom: 10px;
-  }
-
-  .example p { color: var(--text-dim); font-size: 14.5px; margin-bottom: 8px; }
-  .example p:last-child { margin-bottom: 0; }
-
-  ul.custom-list, ol.custom-list {
-    padding-left: 0;
-    list-style: none;
-    margin: 14px 0 20px 0;
-  }
-
-  ul.custom-list li, ol.custom-list li {
-    color: var(--text-dim);
-    font-size: 15px;
-    padding: 8px 0 8px 32px;
-    position: relative;
-    line-height: 1.55;
-  }
-
-  ul.custom-list li::before {
-    content: '▸';
-    position: absolute;
-    left: 8px;
-    color: var(--copper-2);
-    font-size: 16px;
-    font-weight: 700;
-  }
-
-  ol.custom-list { counter-reset: cl; }
-  ol.custom-list li { counter-increment: cl; }
-  ol.custom-list li::before {
-    content: counter(cl);
-    position: absolute;
-    left: 0;
-    top: 8px;
-    width: 22px;
-    height: 22px;
-    background: var(--copper-1);
-    color: #0a0806;
-    border-radius: 50%;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  ul.custom-list li strong, ol.custom-list li strong { color: var(--copper-3); }
-
-  .compare-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0;
-    font-size: 13.5px;
-    background: var(--bg-card);
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--border-hi);
-  }
-
-  .compare-table th {
-    background: var(--bg-input);
-    color: var(--copper-2);
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    font-size: 10.5px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 14px 12px;
-    text-align: left;
-    border-bottom: 2px solid var(--copper-1);
-  }
-
-  .compare-table td {
-    padding: 12px;
-    color: var(--text-dim);
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-    line-height: 1.55;
-  }
-
-  .compare-table tr:last-child td { border-bottom: none; }
-
-  .compare-table tr:hover td {
-    background: var(--bg-input);
-    color: var(--text);
-  }
-
-  .schema {
-    background: var(--bg-card);
-    border: 1px solid var(--border-hi);
-    border-radius: 12px;
-    padding: 24px;
-    margin: 24px 0;
-    text-align: center;
-  }
-
-  .schema-title {
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--copper-2);
-    text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-
-  .schema-flow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .schema-node {
-    background: var(--bg-input);
-    border: 2px solid var(--copper-1);
-    border-radius: 8px;
-    padding: 12px 16px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--copper-3);
-    text-transform: uppercase;
-    box-shadow: 0 0 15px rgba(184, 115, 51, 0.15);
-  }
-
-  .schema-arrow { color: var(--copper-2); font-size: 20px; font-weight: 700; }
-
-  .schema-loop {
-    margin-top: 18px;
-    padding-top: 18px;
-    border-top: 1px dashed var(--border);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--text-muted);
-    letter-spacing: 0.5px;
-  }
-
-  blockquote {
-    background: var(--bg-card);
-    border-left: 4px solid var(--copper-3);
-    padding: 18px 24px;
-    margin: 22px 0;
-    border-radius: 0 10px 10px 0;
-    font-style: italic;
-    color: var(--text);
-    font-size: 15.5px;
-    line-height: 1.65;
-  }
-
-  blockquote cite {
-    display: block;
-    margin-top: 10px;
-    font-style: normal;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    color: var(--copper-2);
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-
-  .biblio {
-    background: var(--bg-card);
-    border: 1px solid var(--border-hi);
-    border-radius: 10px;
-    padding: 20px 24px;
-  }
-
-  .biblio p {
-    font-size: 13.5px;
-    margin-bottom: 10px;
-    padding-left: 20px;
-    position: relative;
-    color: var(--text-dim);
-    line-height: 1.55;
-  }
-
-  .biblio p::before {
-    content: '📖';
-    position: absolute;
-    left: 0;
-    font-size: 13px;
-  }
-
-  .biblio p:last-child { margin-bottom: 0; }
-  .biblio em { color: var(--copper-3); font-style: italic; }
-
-  .takeaway {
-    background: linear-gradient(135deg, rgba(184, 115, 51, 0.15), rgba(212, 149, 106, 0.08));
-    border: 1px solid var(--copper-1);
-    border-radius: 10px;
-    padding: 22px 24px;
-    margin: 32px 0 0 0;
-  }
-
-  .takeaway::before {
-    content: '🎯 À RETENIR';
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 2.5px;
-    color: var(--copper-2);
-    display: block;
-    margin-bottom: 12px;
-  }
-
-  .takeaway ul { list-style: none; padding-left: 0; }
-
-  .takeaway li {
-    color: var(--text);
-    font-size: 14.5px;
-    padding: 6px 0 6px 26px;
-    position: relative;
-    line-height: 1.55;
-  }
-
-  .takeaway li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 15px;
-  }
-
-  /* ============ PAGINATION ============ */
-  .pagination {
-    margin-top: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 18px 20px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-hi);
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  }
-
-  .pagination-btn {
-    padding: 12px 18px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, var(--copper-1), var(--copper-2));
-    border: none;
-    color: #0a0806;
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    font-size: 11.5px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s;
-    touch-action: manipulation;
-    min-height: 44px;
-    flex-shrink: 0;
-  }
-
-  .pagination-btn:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(212, 149, 106, 0.5);
-  }
-
-  .pagination-btn:disabled {
-    opacity: 0.25;
-    cursor: not-allowed;
-    background: var(--bg-input);
-    color: var(--text-muted);
-  }
-
-  .page-info {
-    flex: 1;
-    text-align: center;
-    min-width: 0;
-  }
-
-  .page-title {
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 600;
-    font-size: 11px;
-    letter-spacing: 1.2px;
-    color: var(--copper-3);
-    text-transform: uppercase;
-    margin-bottom: 4px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .page-counter {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--text-muted);
-    letter-spacing: 1px;
-  }
-
-  .page-counter #pageCurrent {
-    color: var(--copper-2);
-    font-weight: 700;
-    font-size: 14px;
-  }
-
-  /* ============ FOOTER ============ */
-  .footer {
-    margin-top: 36px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    position: relative;
-  }
-
-  .footer::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--copper-2), transparent);
-    box-shadow: 0 0 12px var(--copper-glow);
-  }
-
-  .footer-text {
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 500;
-    font-size: 10.5px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    line-height: 1.8;
-  }
-
-  .footer-text .highlight { color: var(--copper-2); font-weight: 700; }
-
-  /* ============ BOUTON RETOUR EN HAUT ============ */
-  .back-top {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: var(--copper-1);
-    color: #0a0806;
-    border: none;
-    font-size: 20px;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(184, 115, 51, 0.4);
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.3s;
     z-index: 100;
-    touch-action: manipulation;
+    transition: transform 0.3s ease;
+  }
+  .sidebar::-webkit-scrollbar { width: 6px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border-gold); border-radius: 3px; }
+
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 8px 20px; margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    display: flex; align-items: center; justify-content: center;
+    color: #0d0d0d; font-weight: 800; font-size: 1rem; flex-shrink: 0;
+    box-shadow: 0 0 18px var(--gold-glow);
+  }
+  .brand-text { font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .brand-sub { font-size: 0.72rem; color: var(--text-dim); margin-top: 2px; }
+
+  .toc-title {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--text-dim); padding: 0 8px; margin-bottom: 10px; font-weight: 700;
   }
 
-  .back-top.show { opacity: 1; pointer-events: auto; }
-  .back-top:hover { background: var(--copper-2); transform: translateY(-3px); }
+  .toc-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px;
+    color: var(--text-muted); text-decoration: none;
+    font-size: 0.88rem; margin-bottom: 3px; cursor: pointer;
+    border: 1px solid transparent; transition: all 0.18s; line-height: 1.35;
+  }
+  .toc-item:hover:not(.locked) { background: var(--bg-hover); color: var(--text); }
+  .toc-item.active {
+    background: var(--gold-glow); color: var(--gold-bright);
+    border-color: var(--border-gold); font-weight: 600;
+  }
+  .toc-item.locked { opacity: 0.35; cursor: not-allowed; }
+  .toc-item.locked:hover { background: transparent; color: var(--text-muted); }
 
-  /* ============ MOBILE OPTIMIZATIONS ============ */
-  @media (max-width: 768px) {
-    textarea, select, input { font-size: 16px !important; }
+  .toc-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700; flex-shrink: 0; transition: all 0.18s;
+  }
+  .toc-item.active .toc-num { background: var(--gold); color: #0d0d0d; border-color: var(--gold); }
+  .toc-item.passed .toc-num { background: var(--success); color: #0d0d0d; border-color: var(--success); }
 
-    .container { padding: 28px 20px; }
-    h1 { font-size: 24px; letter-spacing: 1.5px; }
-    h2 { font-size: 16px; }
-    p { font-size: 15px; }
-    .compare-table { font-size: 12.5px; }
-    .compare-table th, .compare-table td { padding: 10px 8px; }
-    .pagination-btn { padding: 11px 14px; font-size: 10.5px; }
-    .page-title { font-size: 10px; }
+  .toc-item.passed::after {
+    content: '✓'; color: var(--success); font-weight: 700;
+    margin-left: auto; font-size: 0.9rem;
   }
 
-  @media (max-width: 480px) {
-    body { padding: 12px 8px; }
-    .container { padding: 22px 16px; border-radius: 12px; padding-top: 72px; }
-    h1 { font-size: 20px; letter-spacing: 1px; }
-    .doc-subtitle { font-size: 11px; letter-spacing: 1.5px; }
-    h2 { font-size: 14px; letter-spacing: 1px; }
-    h3 { font-size: 12px; letter-spacing: 1px; }
-    p { font-size: 14.5px; }
-    .schema-flow { gap: 6px; }
-    .schema-node { padding: 9px 12px; font-size: 10px; }
-    .schema-arrow { font-size: 16px; }
-    .compare-table { font-size: 11.5px; }
-    .compare-table th { font-size: 9.5px; padding: 10px 6px; }
-    .compare-table td { padding: 9px 6px; }
-    blockquote { padding: 14px 16px; font-size: 14.5px; }
+  .toc-reset {
+    display: block; padding: 10px 12px; margin-top: 20px;
+    border-top: 1px solid var(--border); color: var(--text-dim);
+    font-size: 0.8rem; cursor: pointer; text-align: center;
+    border-radius: 6px; transition: all 0.18s;
+  }
+  .toc-reset:hover { background: var(--bg-hover); color: var(--text); }
 
-    .pagination {
-      flex-wrap: wrap;
-      padding: 14px 14px;
+  /* ===== MAIN ===== */
+  .main {
+    margin-left: 300px; flex: 1;
+    padding: 48px 56px 160px;
+    max-width: 1000px;
+  }
+
+  /* ===== TOP BAR MOBILE ===== */
+  .mobile-topbar {
+    display: none; position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(22,22,22,0.95);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    align-items: center; padding: 0 16px; z-index: 200;
+    padding-top: env(safe-area-inset-top, 0px);
+    height: calc(54px + env(safe-area-inset-top, 0px));
+  }
+  .menu-btn {
+    background: var(--bg-elevated); border: 1px solid var(--border-gold);
+    border-radius: 8px; color: var(--gold); font-size: 1.2rem;
+    padding: 8px 14px; cursor: pointer; min-width: 44px; min-height: 44px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mobile-title { margin-left: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.5px; }
+
+  /* ===== SLIDES ===== */
+  .slide { display: none; animation: fadeIn 0.4s ease; }
+  .slide.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .slide-header {
+    margin-bottom: 28px; padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .slide-eyebrow {
+    font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); font-weight: 700; margin-bottom: 8px;
+  }
+  h1.slide-title {
+    font-size: 2rem; font-weight: 800; color: var(--text);
+    line-height: 1.2; letter-spacing: -0.5px;
+  }
+  h1.slide-title .gold { color: var(--gold); }
+
+  h2 {
+    font-size: 1.25rem; font-weight: 700; color: var(--gold-bright);
+    margin: 28px 0 12px; display: flex; align-items: center; gap: 10px;
+  }
+  h2::before {
+    content: ''; width: 4px; height: 20px;
+    background: var(--gold); border-radius: 2px; flex-shrink: 0;
+  }
+  h3 { font-size: 1.02rem; font-weight: 700; color: var(--text); margin: 20px 0 8px; }
+  p { margin-bottom: 14px; color: var(--text); }
+  p.lead { font-size: 1.05rem; color: var(--text-muted); }
+  ul, ol { margin: 10px 0 18px 22px; }
+  li { margin-bottom: 8px; color: var(--text); }
+  li::marker { color: var(--gold); }
+  strong { color: var(--gold-bright); font-weight: 700; }
+  em { color: var(--text-muted); font-style: italic; }
+  code {
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    padding: 2px 7px; border-radius: 5px;
+    font-family: 'SFMono-Regular', Consolas, monospace;
+    font-size: 0.85em; color: var(--gold-bright);
+  }
+
+  .cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px; margin: 18px 0;
+  }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px; transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--border-gold); transform: translateY(-2px); }
+  .card-icon { font-size: 1.6rem; margin-bottom: 8px; display: block; }
+  .card-title { font-weight: 700; color: var(--gold-bright); margin-bottom: 6px; font-size: 0.95rem; }
+  .card-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
+
+  .callout {
+    border-left: 3px solid var(--gold); background: var(--gold-glow);
+    padding: 14px 18px; border-radius: 0 10px 10px 0;
+    margin: 18px 0; font-size: 0.92rem; color: var(--text);
+  }
+  .callout.warn { border-left-color: var(--warn); background: rgba(224, 168, 74, 0.08); }
+  .callout-title {
+    font-weight: 700; color: var(--gold-bright); display: block;
+    margin-bottom: 4px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.8px;
+  }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 16px 0;
+    font-size: 0.88rem; background: var(--bg-card);
+    border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
+  }
+  th {
+    background: var(--bg-elevated); color: var(--gold-bright);
+    font-weight: 700; text-align: left; padding: 12px 14px;
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.6px;
+    border-bottom: 1px solid var(--border-gold);
+  }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg-hover); }
+
+  .flow { display: flex; align-items: stretch; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+  .flow-step {
+    flex: 1; min-width: 140px; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; text-align: center;
+  }
+  .flow-step .step-num {
+    width: 26px; height: 26px; margin: 0 auto 8px; border-radius: 50%;
+    background: var(--gold); color: #0d0d0d; font-weight: 800; font-size: 0.8rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .flow-step .step-label { font-size: 0.82rem; color: var(--text); font-weight: 600; line-height: 1.35; }
+  .flow-arrow { display: flex; align-items: center; color: var(--gold); font-size: 1.3rem; font-weight: 700; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .tag {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 600;
+    background: var(--bg-elevated); border: 1px solid var(--border-gold);
+    color: var(--gold-bright);
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz {
+    margin-top: 44px; padding-top: 28px;
+    border-top: 2px dashed var(--border-gold);
+  }
+  .quiz-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 22px; flex-wrap: wrap;
+  }
+  .quiz-title {
+    font-size: 1.1rem; font-weight: 700; color: var(--gold-bright);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .quiz-progress { display: flex; gap: 6px; align-items: center; margin-left: auto; }
+  .quiz-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .quiz-dot.correct {
+    background: var(--success); border-color: var(--success);
+    box-shadow: 0 0 10px rgba(111,191,115,0.6);
+  }
+  .quiz-count { font-size: 0.85rem; color: var(--text-muted); margin-left: 10px; font-weight: 600; }
+
+  .question { margin-bottom: 24px; }
+  .question-text {
+    font-weight: 600; margin-bottom: 10px;
+    color: var(--text); font-size: 0.95rem;
+  }
+  .question.correct .question-text::after {
+    content: ' ✓'; color: var(--success); font-weight: 800;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    text-align: left; padding: 12px 16px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); cursor: pointer;
+    font-size: 0.92rem; transition: all 0.18s;
+    display: flex; align-items: center; gap: 12px;
+    min-height: 44px; width: 100%;
+  }
+  .option:hover:not(:disabled) { background: var(--bg-elevated); border-color: var(--border-gold); }
+  .option .opt-letter {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    font-size: 0.78rem; font-weight: 700; flex-shrink: 0;
+  }
+  .option .opt-text { flex: 1; line-height: 1.4; }
+  .option.correct {
+    background: rgba(111,191,115,0.15); border-color: var(--success); color: var(--success);
+  }
+  .option.correct .opt-letter { background: var(--success); color: #0d0d0d; border-color: var(--success); }
+  .option.wrong {
+    background: rgba(207,34,46,0.12); border-color: var(--danger);
+    color: var(--danger); animation: shake 0.35s;
+  }
+  .option.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .option:disabled { cursor: default; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .quiz-locked {
+    margin-top: 26px; padding: 16px 20px;
+    background: rgba(224,168,74,0.1);
+    border: 1px solid var(--warn); border-radius: 10px;
+    font-size: 0.9rem; color: var(--warn); text-align: center;
+    font-weight: 600;
+  }
+  .quiz-locked.passed {
+    background: rgba(111,191,115,0.12); border-color: var(--success); color: var(--success);
+  }
+
+  /* ===== BOTTOM NAV ===== */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 300px; right: 0;
+    background: rgba(22,22,22,0.92);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 14px 40px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; z-index: 150;
+  }
+
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--border-gold);
+    background: var(--bg-elevated); color: var(--gold-bright);
+    transition: all 0.18s; letter-spacing: 0.3px;
+    min-height: 44px;
+  }
+  .nav-btn:hover:not(:disabled) {
+    background: var(--gold-glow); border-color: var(--gold); transform: translateY(-1px);
+  }
+  .nav-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+  .nav-btn.primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: #0d0d0d; border-color: var(--gold);
+    box-shadow: 0 4px 16px rgba(212,175,55,0.22);
+  }
+  .nav-btn.primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    box-shadow: 0 6px 22px rgba(212,175,55,0.35);
+  }
+  .nav-btn.primary:disabled { background: var(--bg-elevated); color: var(--text-dim); box-shadow: none; }
+
+  .nav-progress {
+    font-size: 0.78rem; color: var(--text-dim);
+    letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600;
+  }
+
+  .overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); z-index: 90;
+  }
+  .overlay.show { display: block; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); width: 270px; }
+    .sidebar.open { transform: translateX(0); box-shadow: 8px 0 32px rgba(0,0,0,0.6); }
+    .main {
+      margin-left: 0; padding: 76px 18px 180px;
+      padding-top: calc(76px + env(safe-area-inset-top, 0px));
     }
-    .page-info { order: -1; width: 100%; margin-bottom: 8px; }
-    .pagination-btn { flex: 1; padding: 12px 10px; font-size: 10px; }
-
-    .toc-button {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
+    .mobile-topbar { display: flex; }
+    .bottom-nav {
+      left: 0; padding: 12px 16px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     }
-    .toc-button svg { width: 18px; height: 18px; }
-
-    .back-top { bottom: 14px; right: 14px; width: 42px; height: 42px; }
+    h1.slide-title { font-size: 1.5rem; }
+    h2 { font-size: 1.1rem; }
+    .nav-btn { padding: 10px 16px; font-size: 0.82rem; }
+    .nav-progress { display: none; }
+    .card { padding: 16px; }
+    .flow-step { min-width: 120px; }
+    table { font-size: 0.8rem; }
+    th, td { padding: 9px 10px; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
+  @media (max-width: 500px) {
+    .main { padding: 70px 14px 180px; padding-top: calc(70px + env(safe-area-inset-top, 0px)); }
+    .quiz-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .quiz-progress { margin-left: 0; }
+    .option { padding: 12px 14px; font-size: 0.9rem; }
+    .question-text { font-size: 0.92rem; }
+    .bottom-nav { gap: 10px; }
+    .nav-btn { padding: 11px 14px; font-size: 0.8rem; flex: 1; justify-content: center; }
   }
 </style>
 </head>
 <body>
 
-<!-- BOUTON TOC FIXE EN HAUT À GAUCHE -->
-<button class="toc-button" id="tocButton" aria-label="Ouvrir la table des matières">
-  <svg viewBox="0 0 24 24" fill="none">
-    <line x1="4" y1="6" x2="20" y2="6"/>
-    <line x1="4" y1="12" x2="20" y2="12"/>
-    <line x1="4" y1="18" x2="20" y2="18"/>
-  </svg>
-</button>
+<div class="overlay" id="overlay"></div>
 
-<!-- OVERLAY -->
-<div class="toc-overlay" id="tocOverlay"></div>
-
-<!-- DRAWER TOC -->
-<aside class="toc-drawer" id="tocDrawer" role="navigation" aria-label="Table des matières">
-  <div class="drawer-header">
-    <div class="drawer-title">Table des matières</div>
-    <button class="drawer-close" id="tocClose" aria-label="Fermer">✕</button>
-  </div>
-  <nav class="drawer-nav" id="tocNav">
-    <a class="drawer-item" data-page="1"><span class="drawer-num">01</span><span class="drawer-label">Introduction</span></a>
-    <a class="drawer-item" data-page="2"><span class="drawer-num">02</span><span class="drawer-label">Définitions et concepts clés</span></a>
-    <a class="drawer-item" data-page="3"><span class="drawer-num">03</span><span class="drawer-label">Les fondements théoriques</span></a>
-    <a class="drawer-item" data-page="4"><span class="drawer-num">04</span><span class="drawer-label">Le rôle dans la communication</span></a>
-    <a class="drawer-item" data-page="5"><span class="drawer-num">05</span><span class="drawer-label">Les acteurs</span></a>
-    <a class="drawer-item" data-page="6"><span class="drawer-num">06</span><span class="drawer-label">Stratégies et techniques</span></a>
-    <a class="drawer-item" data-page="7"><span class="drawer-num">07</span><span class="drawer-label">Études de cas</span></a>
-    <a class="drawer-item" data-page="8"><span class="drawer-num">08</span><span class="drawer-label">Limites et critiques</span></a>
-    <a class="drawer-item" data-page="9"><span class="drawer-num">09</span><span class="drawer-label">Conclusion</span></a>
-    <a class="drawer-item" data-page="10"><span class="drawer-num">10</span><span class="drawer-label">Bibliographie</span></a>
-  </nav>
-  <div class="drawer-footer">10 pages · Navigation ← →</div>
-</aside>
-
-<!-- CONTENU PRINCIPAL -->
-<div class="container">
-
-  <!-- ==================== PAGE 1 : INTRODUCTION ==================== -->
-  <section class="page active" data-page="1">
-    <div class="doc-header">
-      <div class="doc-tag">Cours · Communication</div>
-      <h1>La Mobilisation Sociale<br>dans la Communication</h1>
-      <p class="doc-subtitle">Théorie · Stratégies · Applications</p>
-    </div>
-    <h2><span class="num">01</span> Introduction : de quoi parle-t-on ?</h2>
-    <p>
-      Dans le champ de la communication, la <strong>mobilisation sociale</strong> désigne
-      l'ensemble des processus par lesquels un groupe, une communauté ou une société
-      prend conscience d'un enjeu, se rassemble autour d'un objectif commun, et agit
-      collectivement pour le transformer. Elle se situe à la croisée de la
-      <strong>communication persuasive</strong>, de la <strong>communication engageante</strong>
-      et de la <strong>communication de changement social</strong>.
-    </p>
-    <p>
-      Longtemps réduite à une simple technique de sensibilisation (campagnes de
-      prévention, affiches, spots radio), la mobilisation sociale est aujourd'hui
-      comprise comme une <strong>dynamique complexe</strong> qui articule information,
-      participation, engagement et transformation des normes sociales. Elle occupe
-      une place centrale dans les stratégies de communication publique, humanitaire,
-      politique et institutionnelle.
-    </p>
-    <div class="definition">
-      <p>
-        La mobilisation sociale est un processus par lequel des acteurs (individus,
-        groupes, institutions) s'organisent pour faire évoluer les comportements,
-        les attitudes ou les normes d'une population, en vue d'atteindre un objectif
-        social, sanitaire, environnemental ou politique.
-      </p>
-    </div>
-    <div class="example">
-      <p>
-        <strong>Exemple :</strong> la lutte contre le paludisme à Madagascar. Une campagne
-        de mobilisation sociale ne se limite pas à distribuer des moustiquaires : elle
-        mobilise les chefs de quartier, les écoles, les radios locales, les associations
-        de femmes et les leaders religieux pour créer un <strong>environnement favorable</strong>
-        à l'usage systématique des moustiquaires.
-      </p>
-    </div>
-  </section>
-
-  <!-- ==================== PAGE 2 : DÉFINITIONS ==================== -->
-  <section class="page" data-page="2">
-    <h2><span class="num">02</span> Définitions et concepts clés</h2>
-    <h3>Mobilisation sociale</h3>
-    <p>
-      Le terme <em>social mobilization</em> est popularisé par l'UNICEF dans les années 1980,
-      à l'occasion des campagnes de vaccination et de lutte contre la malnutrition.
-      Il désigne un processus <strong>participatif</strong> qui vise à impliquer toute la
-      communauté dans la résolution d'un problème collectif.
-    </p>
-    <h3>Communication de changement social et de comportement (CCSC)</h3>
-    <p>
-      La mobilisation sociale est le <strong>volet collectif</strong> de la CCSC. Là où la
-      communication interpersonnelle cible l'individu, et où la communication de masse
-      cible le grand public, la mobilisation sociale cible le <strong>groupe social</strong>
-      dans sa totalité (communauté, quartier, village, secteur professionnel).
-    </p>
-    <h3>Communauté / Participation / Empowerment</h3>
-    <div class="key-points">
-      <div class="key-card">
-        <span class="icon">👥</span>
-        <div class="title">Communauté</div>
-        <p class="desc">Ensemble d'individus liés par un territoire, une identité ou un intérêt commun.</p>
-      </div>
-      <div class="key-card">
-        <span class="icon">🤝</span>
-        <div class="title">Participation</div>
-        <p class="desc">Implication active des membres dans le diagnostic, la décision et l'action.</p>
-      </div>
-      <div class="key-card">
-        <span class="icon">💪</span>
-        <div class="title">Empowerment</div>
-        <p class="desc">Processus par lequel le groupe gagne en capacité d'agir et en autonomie.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== PAGE 3 : THÉORIES ==================== -->
-  <section class="page" data-page="3">
-    <h2><span class="num">03</span> Les fondements théoriques</h2>
-    <h3>Le modèle des 3 niveaux de communication</h3>
-    <p>La mobilisation sociale s'inscrit dans un dispositif à trois niveaux complémentaires :</p>
-    <div class="schema">
-      <div class="schema-title">Dispositif de communication en 3 niveaux</div>
-      <div class="schema-flow">
-        <div class="schema-node">Individuel</div>
-        <div class="schema-arrow">→</div>
-        <div class="schema-node">Communautaire</div>
-        <div class="schema-arrow">→</div>
-        <div class="schema-node">Sociétal</div>
-      </div>
-      <div class="schema-loop">
-        ↔ La mobilisation sociale opère au niveau communautaire<br>
-        et fait le lien entre les actions individuelles et les politiques globales.
-      </div>
-    </div>
-    <h3>Théories mobilisées</h3>
-    <ul class="custom-list">
-      <li><strong>Théorie de l'agenda setting</strong> (McCombs &amp; Shaw) : les médias orientent les sujets dont la société s'occupe. La mobilisation sociale s'appuie sur ce mécanisme.</li>
-      <li><strong>Théorie du comportement planifié</strong> (Ajzen &amp; Fishbein) : normes sociales, attitudes et perception de contrôle déterminent l'action.</li>
-      <li><strong>Diffusion des innovations</strong> (Rogers) : le changement se propage via des relais sociaux (leaders d'opinion, early adopters).</li>
-      <li><strong>Communication engageante</strong> (Joule &amp; Beauvois) : l'engagement public par le petit acte produit un changement durable.</li>
-      <li><strong>Mobilisation des ressources</strong> (McCarthy &amp; Zald) : les mouvements sociaux se construisent par la convergence de ressources, d'organisations et d'opportunités.</li>
-    </ul>
-    <blockquote>
-      « Le changement social ne résulte pas de la seule information descendante,
-      mais de la circulation, de la discussion et de l'appropriation collective
-      du message par la communauté. »
-      <cite>— Principe fondateur de la mobilisation sociale</cite>
-    </blockquote>
-  </section>
-
-  <!-- ==================== PAGE 4 : RÔLE ==================== -->
-  <section class="page" data-page="4">
-    <h2><span class="num">04</span> Le rôle de la mobilisation sociale dans la communication</h2>
-    <p>
-      La mobilisation sociale remplit <strong>six fonctions majeures</strong> dans un dispositif
-      de communication. C'est ce qui explique sa place centrale dans les stratégies
-      de communication publique et institutionnelle.
-    </p>
-    <div class="key-points">
-      <div class="key-card">
-        <span class="icon">📢</span>
-        <div class="title">1. Sensibiliser</div>
-        <p class="desc">Éveiller la conscience collective sur un enjeu souvent invisible ou banalisé.</p>
-      </div>
-      <div class="key-card">
-        <span class="icon">🎯</span>
-        <div class="title">2. Faire adhérer</div>
-        <p class="desc">Créer un sentiment d'appartenance et un consensus autour d'un objectif commun.</p>
-      </div>
-      <div class="key-card">
-        <span class="icon">🔗</span>
-        <div class="title">3. Créer du lien</div>
-        <p class="desc">Renforcer le tissu social : solidarité, entraide, cohésion communautaire.</p>
-      </div>
-      <div class="key-card">
-        <span class="icon">📣</span>
-        <div class="title">4. Porter la voix</div>
-        <p class="desc">Donner une voix collective aux groupes exclus ou marginalisés.</p>
-      </div>
-      <div class="key-card">
-        <span class="icon">🔄</span>
-        <div class="title">5. Transformer</div>
-        <p class="desc">Modifier durablement les comportements, attitudes et normes sociales.</p>
-      </div>
-      <div class="key-card">
-        <span class="icon">⚖️</span>
-        <div class="title">6. Influencer</div>
-        <p class="desc">Peser sur les décisions politiques et les arbitrages institutionnels.</p>
-      </div>
-    </div>
-    <h3>Le rôle charnière dans la communication</h3>
-    <p>
-      La mobilisation sociale se situe entre la <strong>communication de masse</strong> (qui
-      informe mais n'engage pas) et la <strong>communication interpersonnelle</strong> (qui
-      engage mais ne diffuse pas). Elle joue un rôle de <strong>pivot</strong> qui traduit
-      les messages médiatiques en actions locales, et qui remonte les réalités du
-      terrain vers les décideurs.
-    </p>
-    <div class="schema">
-      <div class="schema-title">La mobilisation sociale comme pivot</div>
-      <div class="schema-flow">
-        <div class="schema-node">Médias</div>
-        <div class="schema-arrow">↓</div>
-        <div class="schema-node">Mobilisation<br>sociale</div>
-        <div class="schema-arrow">↓</div>
-        <div class="schema-node">Communautés</div>
-      </div>
-      <div class="schema-loop">
-        ⇅ La mobilisation sociale filtre, traduit et retraduit les messages<br>
-        tout en remontant les attentes du terrain vers les institutions.
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== PAGE 5 : ACTEURS ==================== -->
-  <section class="page" data-page="5">
-    <h2><span class="num">05</span> Les acteurs de la mobilisation sociale</h2>
-    <p>
-      Une mobilisation efficace repose sur une <strong>coalition d'acteurs</strong> aux rôles
-      complémentaires. Chaque acteur apporte une légitimité, un canal ou une ressource.
-    </p>
-    <table class="compare-table">
-      <thead>
-        <tr>
-          <th>Acteur</th>
-          <th>Rôle</th>
-          <th>Apport principal</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Institutions publiques</strong></td><td>Pilotage, financement, cadre légal</td><td>Légitimité et ressources</td></tr>
-        <tr><td><strong>ONG / associations</strong></td><td>Conception, mise en œuvre, plaidoyer</td><td>Expertise et ancrage terrain</td></tr>
-        <tr><td><strong>Médias</strong></td><td>Diffusion, agenda setting</td><td>Portée et crédibilité</td></tr>
-        <tr><td><strong>Leaders communautaires</strong></td><td>Relais d'opinion, confiance locale</td><td>Légitimité sociale et proximité</td></tr>
-        <tr><td><strong>Écoles / universités</strong></td><td>Relais éducatifs, sensibilisation jeunes</td><td>Crédibilité scientifique</td></tr>
-        <tr><td><strong>Leaders religieux</strong></td><td>Prescription morale, exemple</td><td>Autorité symbolique</td></tr>
-        <tr><td><strong>Secteur privé</strong></td><td>Mécénat, RSE, moyens logistiques</td><td>Financement et logistique</td></tr>
-        <tr><td><strong>Citoyens / bénéficiaires</strong></td><td>Participation, appropriation, retour</td><td>Ancrage réel et durabilité</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- ==================== PAGE 6 : STRATÉGIES ==================== -->
-  <section class="page" data-page="6">
-    <h2><span class="num">06</span> Les stratégies et techniques</h2>
-    <h3>Les grandes étapes d'une mobilisation sociale</h3>
-    <ol class="custom-list">
-      <li><strong>Diagnostic communautaire</strong> : comprendre les besoins, les freins et les représentations locales.</li>
-      <li><strong>Identification des relais</strong> : repérer les leaders d'opinion et les groupes influents.</li>
-      <li><strong>Définition d'un objectif partagé</strong> : ce que la communauté veut concrètement obtenir.</li>
-      <li><strong>Conception du message</strong> : clair, culturellement adapté, formulé avec la communauté.</li>
-      <li><strong>Choix des canaux</strong> : médias, réunions, porte-à-porte, réseaux sociaux, mobilisation communautaire, plaidoyer.</li>
-      <li><strong>Mise en œuvre participative</strong> : actions concrètes, événements, campagnes, pétitions, actions de rue.</li>
-      <li><strong>Suivi et évaluation</strong> : mesure de la participation, des changements, des effets.</li>
-      <li><strong>Capitalisation et pérennisation</strong> : intégrer les acquis dans les politiques ou institutions locales.</li>
-    </ol>
-    <h3>Techniques classiques</h3>
-    <ul class="custom-list">
-      <li><strong>Porte-à-porte et visites domiciliaires</strong> : contact direct, confiance interpersonnelle.</li>
-      <li><strong>Réunions communautaires</strong> : débats collectifs, prise de décision partagée.</li>
-      <li><strong>Théâtre populaire et animations</strong> : sensibilisation culturellement ancrée.</li>
-      <li><strong>Radios locales et langues vernaculaires</strong> : portée des zones rurales.</li>
-      <li><strong>Médias sociaux et messagerie instantanée</strong> : mobilisation rapide des jeunes et diasporas.</li>
-      <li><strong>Plaidoyer institutionnel</strong> : lobby, audiences, notes de position.</li>
-      <li><strong>Mobilisation symbolique</strong> : manifestations, marches, journées dédiées.</li>
-      <li><strong>Champions et ambassadeurs</strong> : personnalités ou pairs qui incarnent le changement.</li>
-    </ul>
-    <h3>Le rôle du numérique</h3>
-    <p>
-      Depuis les années 2010, le numérique transforme la mobilisation sociale :
-      <strong>hashtags</strong>, pétitions en ligne, cagnottes solidaires, vidéos virales,
-      groupes WhatsApp et Telegram. L'exemple emblématique est la « révolution » de
-      la place Tahrir (Égypte, 2011), largement amplifiée par les réseaux sociaux.
-      Le numérique abaisse le coût d'entrée, mais interroge la <strong>profondeur réelle</strong>
-      de l'engagement (« slacktivisme »).
-    </p>
-  </section>
-
-  <!-- ==================== PAGE 7 : CAS ==================== -->
-  <section class="page" data-page="7">
-    <h2><span class="num">07</span> Études de cas</h2>
-    <h3>Cas 1 — Vaccination contre la polio (Inde, 2010-2014)</h3>
-    <p>
-      L'Inde a réussi à éradiquer la polio grâce à une mobilisation sociale massive :
-      <strong>2,3 millions de vaccinateurs</strong> mobilisés, implication des chefs religieux
-      musulmans pour lever la méfiance, recours aux rickshaws et aux radios locales.
-      La mobilisation sociale a comblé le fossé entre la disponibilité du vaccin et
-      son acceptation par les populations.
-    </p>
-    <h3>Cas 2 — La lutte contre le paludisme à Madagascar</h3>
-    <p>
-      À Madagascar, les campagnes de distribution de moustiquaires imprégnées ont montré
-      que la disponibilité matérielle ne suffit pas : il a fallu <strong>mobiliser les
-      chefs de fokontany, les radios locales et les agents communautaires</strong> pour
-      que les ménages utilisent effectivement les moustiquaires au quotidien.
-    </p>
-    <h3>Cas 3 — Le mouvement « Me Too » (2017)</h3>
-    <p>
-      Parti d'un simple hashtag sur Twitter, le mouvement #MeToo a transformé les normes
-      sociales et juridiques dans des dizaines de pays. Il illustre la
-      <strong>puissance transformatrice</strong> d'une mobilisation sociale qui combine
-      témoignages individuels, relais médiatiques et pression institutionnelle.
-    </p>
-    <h3>Cas 4 — Le mouvement « Fridays For Future » (2018)</h3>
-    <p>
-      Initié par Greta Thunberg, ce mouvement montre le rôle de la
-      <strong>jeunesse comme acteur de mobilisation</strong> et l'articulation entre
-      actions locales (grèves scolaires) et sommet international (COP).
-    </p>
-  </section>
-
-  <!-- ==================== PAGE 8 : LIMITES ==================== -->
-  <section class="page" data-page="8">
-    <h2><span class="num">08</span> Limites et critiques</h2>
-    <p>La mobilisation sociale n'est pas une solution universelle. Plusieurs critiques traversent la littérature :</p>
-    <ul class="custom-list">
-      <li><strong>Risque de manipulation</strong> : une mobilisation peut être instrumentalisée par des acteurs politiques ou commerciaux.</li>
-      <li><strong>Fatigue de la cause</strong> : la répétition des campagnes peut user l'attention du public.</li>
-      <li><strong>Inégalités de voix</strong> : les groupes les plus marginalisés sont souvent les moins représentés.</li>
-      <li><strong>Slacktivisme</strong> : engagement en ligne sans effet réel sur le terrain.</li>
-      <li><strong>Dépendance au financement</strong> : la pérennité est fragile quand les bailleurs se retirent.</li>
-      <li><strong>Difficulté d'évaluation</strong> : mesurer l'impact réel sur les comportements reste méthodologiquement complexe.</li>
-    </ul>
-  </section>
-
-  <!-- ==================== PAGE 9 : CONCLUSION ==================== -->
-  <section class="page" data-page="9">
-    <h2><span class="num">09</span> Conclusion</h2>
-    <p>
-      La mobilisation sociale occupe une place <strong>stratégique</strong> dans la
-      communication contemporaine. Elle transforme une information en action, un
-      message en engagement, un individu en acteur collectif. Elle est le
-      <strong>chaînon manquant</strong> entre la communication descendante des institutions
-      et la réalité ascendante des communautés.
-    </p>
-    <p>
-      Pour un étudiant en communication, comprendre la mobilisation sociale c'est
-      comprendre que la communication n'est jamais seulement une transmission de
-      messages : c'est un processus <strong>social, culturel et politique</strong> qui
-      produit des transformations durables. C'est aussi un champ professionnel
-      majeur : ONG, agences de communication publique, institutions internationales,
-      collectivités locales, campagnes de santé ou d'environnement.
-    </p>
-    <div class="takeaway">
-      <ul>
-        <li>La mobilisation sociale est un processus <strong>participatif</strong> de transformation sociale.</li>
-        <li>Elle articule <strong>information, engagement et action collective</strong>.</li>
-        <li>Elle occupe une position <strong>pivot</strong> entre communication de masse et communication interpersonnelle.</li>
-        <li>Elle repose sur une <strong>coalition d'acteurs</strong> : institutions, médias, leaders, citoyens.</li>
-        <li>Elle est <strong>puissante mais fragile</strong> : à concevoir avec éthique et rigueur.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ==================== PAGE 10 : BIBLIOGRAPHIE ==================== -->
-  <section class="page" data-page="10">
-    <h2><span class="num">10</span> Bibliographie</h2>
-    <div class="biblio">
-      <p>Ajzen, I. (1991). <em>The theory of planned behavior</em>. Organizational Behavior and Human Decision Processes, 50(2), 179-211.</p>
-      <p>Joule, R.-V., &amp; Beauvois, J.-L. (2002). <em>Petit traité de manipulation à l'usage des honnêtes gens</em>. Presses Universitaires de Grenoble.</p>
-      <p>McCombs, M., &amp; Shaw, D. (1972). <em>The agenda-setting function of mass media</em>. Public Opinion Quarterly, 36(2), 176-187.</p>
-      <p>McCarthy, J. D., &amp; Zald, M. N. (1977). <em>Resource mobilization and social movements</em>. American Journal of Sociology, 82(6), 1212-1241.</p>
-      <p>Rogers, E. M. (2003). <em>Diffusion of Innovations</em> (5ᵉ éd.). Free Press.</p>
-      <p>UNICEF (2005). <em>Strategic Communication for Behaviour and Social Change in South Asia</em>. UNICEF Regional Office.</p>
-      <p>Figueroa, M. E., Kincaid, D. L., Rani, M., &amp; Lewis, G. (2002). <em>Communication for Social Change: An Integrated Model</em>. Rockefeller Foundation.</p>
-      <p>Waisbord, S. (2019). <em>Communication: A Post-Discipline</em>. Polity Press.</p>
-    </div>
-  </section>
-
-  <!-- ==================== PAGINATION ==================== -->
-  <div class="pagination" role="navigation" aria-label="Navigation entre pages">
-    <button class="pagination-btn" id="prevBtn" aria-label="Page précédente">← Précédent</button>
-    <div class="page-info">
-      <div class="page-title" id="pageTitle">01 · Introduction</div>
-      <div class="page-counter">
-        <span id="pageCurrent">1</span> / <span class="page-total">10</span>
-      </div>
-    </div>
-    <button class="pagination-btn" id="nextBtn" aria-label="Page suivante">Suivant →</button>
-  </div>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="footer-text">
-      Document pédagogique · Communication 2ᵉ année<br>
-      <span class="highlight">La Mobilisation Sociale dans la Communication</span>
-    </div>
-  </footer>
+<div class="mobile-topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <div class="mobile-title">Mobilisation sociale</div>
 </div>
 
-<!-- BOUTON RETOUR EN HAUT -->
-<button class="back-top" id="backTop" aria-label="Retour en haut">↑</button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">◆</div>
+      <div>
+        <div class="brand-text">Mobilisation sociale</div>
+        <div class="brand-sub">Cours de 1ʳᵉ année · Communication</div>
+      </div>
+    </div>
+
+    <div class="toc-title">Sommaire</div>
+    <nav id="toc">
+      <a class="toc-item" data-index="0"><span class="toc-num">1</span><span>Qu'est-ce que la mobilisation sociale ?</span></a>
+      <a class="toc-item" data-index="1"><span class="toc-num">2</span><span>Les acteurs et parties prenantes</span></a>
+      <a class="toc-item" data-index="2"><span class="toc-num">3</span><span>Le cycle d'une campagne</span></a>
+      <a class="toc-item" data-index="3"><span class="toc-num">4</span><span>Les stratégies de mobilisation</span></a>
+      <a class="toc-item" data-index="4"><span class="toc-num">5</span><span>Les outils et canaux</span></a>
+      <a class="toc-item" data-index="5"><span class="toc-num">6</span><span>L'évaluation et la mesure d'impact</span></a>
+      <a class="toc-item" data-index="6"><span class="toc-num">7</span><span>Éthique, limites et dérives</span></a>
+      <a class="toc-item" data-index="7"><span class="toc-num">8</span><span>Récapitulatif et mise en pratique</span></a>
+    </nav>
+
+    <a class="toc-reset" id="resetBtn">↺ Réinitialiser le cours</a>
+  </aside>
+
+  <main class="main">
+
+    <!-- ===== SLIDE 1 ===== -->
+    <section class="slide active" data-index="0">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Introduction</div>
+        <h1 class="slide-title">Qu'est-ce que la <span class="gold">mobilisation sociale</span> ?</h1>
+      </div>
+
+      <p class="lead">
+        La mobilisation sociale est un processus qui consiste à <strong>rassembler des
+        personnes, des groupes et des organisations</strong> autour d'une cause commune,
+        afin de susciter la prise de conscience, l'engagement et le changement social ou
+        comportemental.
+      </p>
+
+      <h2>Une définition claire</h2>
+      <div class="callout">
+        <span class="callout-title">À retenir</span>
+        La mobilisation sociale n'est pas de la simple information. C'est une
+        <strong>démarche participative</strong> qui transforme des individus spectateurs
+        en <strong>acteurs du changement</strong>. On ne « communique » pas seulement :
+        on <strong>agit ensemble</strong>.
+      </div>
+
+      <h2>Mobilisation sociale vs communication classique</h2>
+      <table>
+        <tr><th>Critère</th><th>Communication classique</th><th>Mobilisation sociale</th></tr>
+        <tr><td>Direction</td><td>Descendante (émetteur → récepteur)</td><td>Participative (aller-retour)</td></tr>
+        <tr><td>Objectif</td><td>Informer, convaincre</td><td>Impliquer, faire agir</td></tr>
+        <tr><td>Public</td><td>Consommateur de message</td><td>Acteur du changement</td></tr>
+        <tr><td>Durée</td><td>Ponctuelle</td><td>Processus dans la durée</td></tr>
+        <tr><td>Résultat attendu</td><td>Notoriété, adhésion d'idées</td><td>Changement de comportement, action collective</td></tr>
+      </table>
+
+      <h2>Les trois niveaux progressifs</h2>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-label">Informer<br/><span style="color:var(--text-muted);font-weight:400;font-size:0.78rem;">Faire connaître</span></div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-label">Sensibiliser<br/><span style="color:var(--text-muted);font-weight:400;font-size:0.78rem;">Faire comprendre</span></div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-label">Mobiliser<br/><span style="color:var(--text-muted);font-weight:400;font-size:0.78rem;">Faire agir</span></div>
+        </div>
+      </div>
+
+      <h2>Pourquoi mobiliser ?</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">🌍</span>
+          <div class="card-title">Changement social</div>
+          <p class="card-text">Faire évoluer les normes, les lois, les mentalités sur un sujet de société.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🧠</span>
+          <div class="card-title">Changement de comportement</div>
+          <p class="card-text">Adopter de nouveaux gestes : vaccination, tri des déchets, dépistage, hygiène...</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📢</span>
+          <div class="card-title">Porter une voix</div>
+          <p class="card-text">Donner de la visibilité à une cause, à une communauté, à des droits.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🤝</span>
+          <div class="card-title">Créer du collectif</div>
+          <p class="card-text">Fédérer des acteurs autour d'un objectif commun et durable.</p>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-title">Exemple concret</span>
+        Une campagne de vaccination contre la polio en milieu rural : il ne suffit pas
+        de diffuser un message. Il faut <strong>impliquer les chefs de village</strong>,
+        <strong>former des relais communautaires</strong>, <strong>organiser des causeries</strong>
+        et <strong>lever les rumeurs</strong> pour que les familles acceptent réellement
+        de faire vacciner leurs enfants.
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 2 ===== -->
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Chapitre 1</div>
+        <h1 class="slide-title">Les <span class="gold">acteurs</span> et parties prenantes</h1>
+      </div>
+
+      <p class="lead">
+        Une mobilisation sociale réussie ne repose jamais sur une seule personne. Elle
+        met en relation une <strong>diversité d'acteurs</strong> qui ont chacun un rôle
+        complémentaire à jouer.
+      </p>
+
+      <h2>Les 6 familles d'acteurs</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">🎯</span>
+          <div class="card-title">1. Les porteurs de projet</div>
+          <p class="card-text">ONG, associations, institutions publiques, services de santé, communes. Ce sont eux qui lancent et pilotent la mobilisation.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">👥</span>
+          <div class="card-title">2. Les communautés cibles</div>
+          <p class="card-text">Les populations que l'on veut mobiliser : femmes, jeunes, agriculteurs, habitants d'un quartier, usagers d'un service...</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🗣️</span>
+          <div class="card-title">3. Les relais et leaders</div>
+          <p class="card-text">Chefs traditionnels, chefs religieux, enseignants, sages-femmes, animateurs, leaders d'opinion. Ils portent la parole dans la communauté.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🏛️</span>
+          <div class="card-title">4. Les partenaires institutionnels</div>
+          <p class="card-text">Ministères, collectivités, administrations. Ils apportent la caution officielle, les ressources et la légitimité.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📺</span>
+          <div class="card-title">5. Les médias</div>
+          <p class="card-text">Radios (surtout locales), télévisions, presse, sites d'information. Ils amplifient et crédibilisent le message.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🤝</span>
+          <div class="card-title">6. Les partenaires privés et techniques</div>
+          <p class="card-text">Entreprises (RSE), bailleurs, ONG internationales, experts. Ils apportent financement, expertise et logistique.</p>
+        </div>
+      </div>
+
+      <h2>Le rôle clé des « relais communautaires »</h2>
+      <div class="callout">
+        <span class="callout-title">À retenir</span>
+        Les relais communautaires (ou <strong>agents communautaires</strong>, <strong>pairs
+        éducateurs</strong>) sont souvent le maillon décisif d'une mobilisation. Ils parlent
+        la langue locale, connaissent les codes, jouissent de la confiance de la
+        communauté. Sans eux, beaucoup de messages ne passent pas.
+      </div>
+
+      <h2>Cartographie des parties prenantes</h2>
+      <table>
+        <tr><th>Acteur</th><th>Rôle</th><th>Ce qu'il apporte</th></tr>
+        <tr><td>Porteur de projet</td><td>Pilote</td><td>Vision, ressources, coordination</td></tr>
+        <tr><td>Communauté cible</td><td>Bénéficiaire et actrice</td><td>Adhésion, participation, retour terrain</td></tr>
+        <tr><td>Leaders communautaires</td><td>Relais</td><td>Confiance, légitimité, accès à la communauté</td></tr>
+        <tr><td>Institutions</td><td>Garant</td><td>Caution, cadre légal, moyens</td></tr>
+        <tr><td>Médias</td><td>Amplificateur</td><td>Visibilité, crédibilité</td></tr>
+        <tr><td>Bailleurs</td><td>Financier</td><td>Fonds, continuité du projet</td></tr>
+      </table>
+
+      <div class="callout warn">
+        <span class="callout-title">Erreur fréquente</span>
+        Vouloir mobiliser <strong>sans impliquer les leaders locaux</strong>. Résultat :
+        rejet, rumeurs, échec de la campagne. Toujours commencer par identifier et
+        consulter les relais avant de lancer une action.
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 3 ===== -->
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Chapitre 2</div>
+        <h1 class="slide-title">Le <span class="gold">cycle</span> d'une campagne de mobilisation</h1>
+      </div>
+
+      <p class="lead">
+        Une mobilisation sociale se construit comme un projet : elle suit un cycle en
+        plusieurs étapes, du diagnostic initial à la capitalisation finale. Chaque étape
+        est essentielle et conditionne la suivante.
+      </p>
+
+      <h2>Les 6 grandes étapes</h2>
+      <div class="flow">
+        <div class="flow-step"><div class="step-num">1</div><div class="step-label">Analyse<br/>Diagnostic</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="step-num">2</div><div class="step-label">Planification</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="step-num">3</div><div class="step-label">Conception<br/>des messages</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="step-num">4</div><div class="step-label">Mise en œuvre</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="step-num">5</div><div class="step-label">Suivi & évaluation</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="step-num">6</div><div class="step-label">Capitalisation</div></div>
+      </div>
+
+      <h2>1. L'analyse / diagnostic</h2>
+      <p>
+        Avant d'agir, il faut <strong>comprendre</strong> : le contexte social et culturel,
+        les besoins réels, les freins et les leviers, les acteurs présents, les expériences
+        passées. Un bon diagnostic répond à : <em>qui ? quoi ? pourquoi ? comment ? avec qui ?</em>
+      </p>
+
+      <h2>2. La planification</h2>
+      <p>
+        On fixe des <strong>objectifs SMART</strong> (Spécifiques, Mesurables, Atteignables,
+        Réalistes, Temporels), on précise les cibles, les messages clés, les canaux, le
+        calendrier, les ressources et les responsabilités.
+      </p>
+
+      <h2>3. La conception des messages et supports</h2>
+      <p>
+        Traduction de la stratégie en contenus concrets : slogans, affiches, spots radio,
+        sketches, messages WhatsApp... Le ton, la langue et les visuels doivent être
+        <strong>adaptés à la culture locale</strong>.
+      </p>
+
+      <h2>4. La mise en œuvre</h2>
+      <p>
+        C'est le déploiement sur le terrain : causeries, émissions radio, mobilisation
+        des relais, animations, événements, campagnes numériques. C'est la phase la plus
+        visible, mais aussi la plus sensible aux imprévus.
+      </p>
+
+      <h2>5. Le suivi et l'évaluation</h2>
+      <p>
+        On mesure en continu ce qui fonctionne, ce qui coince, ce qui doit être ajusté.
+        L'évaluation finale mesure les résultats et l'impact obtenus par rapport aux
+        objectifs de départ.
+      </p>
+
+      <h2>6. La capitalisation</h2>
+      <p>
+        On documente les acquis, les leçons apprises, les bonnes pratiques, pour
+        <strong>transmettre</strong> et <strong>pérenniser</strong>. Une mobilisation qui
+        s'arrête sans capitalisation laisse peu de traces durables.
+      </p>
+
+      <div class="callout warn">
+        <span class="callout-title">Attention</span>
+        Ne jamais sauter l'étape du <strong>diagnostic</strong>. Beaucoup de campagnes
+        échouent parce qu'on a voulu aller vite au déploiement sans avoir compris le
+        terrain.
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 4 ===== -->
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Chapitre 3</div>
+        <h1 class="slide-title">Les <span class="gold">stratégies</span> de mobilisation</h1>
+      </div>
+
+      <p class="lead">
+        Il n'existe pas une seule façon de mobiliser. Selon la cause, le public et le
+        contexte, on choisit une ou plusieurs stratégies, souvent combinées.
+      </p>
+
+      <h2>Les 7 grandes stratégies</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">🏛️</span>
+          <div class="card-title">1. Le plaidoyer (advocacy)</div>
+          <p class="card-text">Influencer les décideurs politiques et institutionnels pour obtenir un changement de loi, de politique publique ou de budget.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📢</span>
+          <div class="card-title">2. La sensibilisation</div>
+          <p class="card-text">Informer et faire comprendre au grand public une problématique, pour faire évoluer les mentalités.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🏘️</span>
+          <div class="card-title">3. La mobilisation communautaire</div>
+          <p class="card-text">Impliquer directement les habitants, les groupes locaux, les associations de base dans la durée.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📺</span>
+          <div class="card-title">4. La stratégie médiatique</div>
+          <p class="card-text">Occuper l'espace médiatique : communiqués, plateaux, reportages, partenariats avec les rédactions.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📱</span>
+          <div class="card-title">5. La mobilisation digitale</div>
+          <p class="card-text">Réseaux sociaux, pétitions en ligne, campagnes virales, hashtags, influenceurs engagés.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🤝</span>
+          <div class="card-title">6. La coalition</div>
+          <p class="card-text">Alliance de plusieurs organisations autour d'une cause commune pour peser davantage et parler d'une seule voix.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">👥</span>
+          <div class="card-title">7. L'approche participative</div>
+          <p class="card-text">La communauté est au centre : elle diagnostique, propose, décide et agit. Le communicant est un facilitateur, pas un chef.</p>
+        </div>
+      </div>
+
+      <h2>Le changement de comportement</h2>
+      <p>
+        Mobiliser, c'est souvent vouloir changer un comportement. On s'appuie sur des
+        modèles comme le <strong>COM-B</strong> (Capacité, Opportunité, Motivation →
+        Comportement) ou les <strong>étapes du changement</strong> (pré-contemplation,
+        contemplation, préparation, action, maintien).
+      </p>
+
+      <table>
+        <tr><th>Stratégie</th><th>Public prioritaire</th><th>Quand l'utiliser ?</th></tr>
+        <tr><td>Plaidoyer</td><td>Décideurs</td><td>Quand on veut changer une loi ou une politique</td></tr>
+        <tr><td>Sensibilisation</td><td>Grand public</td><td>Quand la cause est méconnue ou mal comprise</td></tr>
+        <tr><td>Communautaire</td><td>Habitants, groupes locaux</td><td>Quand l'ancrage local est indispensable</td></tr>
+        <tr><td>Médiatique</td><td>Tous publics</td><td>Quand il faut faire vite et large</td></tr>
+        <tr><td>Digitale</td><td>Jeunes, urbains connectés</td><td>Quand le public est connecté et actif en ligne</td></tr>
+        <tr><td>Coalition</td><td>Autres organisations</td><td>Quand on a besoin de poids et de légitimité</td></tr>
+        <tr><td>Participative</td><td>Communautés concernées</td><td>Quand le changement doit être approprié et durable</td></tr>
+      </table>
+
+      <div class="callout">
+        <span class="callout-title">À retenir</span>
+        Une bonne stratégie n'est jamais pure : on <strong>combine</strong> généralement
+        plusieurs approches (par exemple sensibilisation grand public + plaidoyer auprès
+        des élus + mobilisation communautaire sur le terrain).
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 5 ===== -->
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Chapitre 4</div>
+        <h1 class="slide-title">Les <span class="gold">outils</span> et canaux</h1>
+      </div>
+
+      <p class="lead">
+        Le choix des outils dépend du public, du contexte et du message. La meilleure
+        stratégie échoue si elle utilise les mauvais canaux. Voici une boîte à outils
+        complète.
+      </p>
+
+      <h2>1. Les médias traditionnels</h2>
+      <ul>
+        <li><strong>Radio</strong> — surtout locale, très puissante en zones rurales et auprès des publics peu lecteurs.</li>
+        <li><strong>Télévision</strong> — large audience, mais coûteuse et peu ciblée.</li>
+        <li><strong>Presse écrite</strong> — crédibilité, mais audience restreinte.</li>
+      </ul>
+
+      <h2>2. Les médias communautaires</h2>
+      <ul>
+        <li><strong>Radios communautaires</strong> — langues locales, animateurs proches des habitants.</li>
+        <li><strong>Théâtre-forum</strong> — jeu théâtral suivi d'un débat participatif : très efficace pour faire émerger les freins et les solutions.</li>
+        <li><strong>Causeries</strong> — discussions de groupe animées par un relais formé.</li>
+        <li><strong>Boîtes à images</strong> — supports visuels pour publics peu alphabétisés.</li>
+      </ul>
+
+      <h2>3. Les outils numériques</h2>
+      <ul>
+        <li><strong>Réseaux sociaux</strong> — Facebook, WhatsApp (très utilisé en Afrique), TikTok, Instagram, X.</li>
+        <li><strong>SMS / appels vocaux</strong> — accessibles même sans smartphone.</li>
+        <li><strong>Pétitions en ligne</strong> — mobilisation rapide et virale.</li>
+        <li><strong>Vidéos courtes</strong> — storytelling, témoignages, formats viraux.</li>
+      </ul>
+
+      <h2>4. Les outils de terrain</h2>
+      <ul>
+        <li><strong>Affiches, dépliants, banderoles</strong> — visibilité et rappel.</li>
+        <li><strong>Agents communautaires / pairs éducateurs</strong> — porte-à-porte, démonstrations, discussions.</li>
+        <li><strong>Ateliers participatifs</strong> — impliquer la communauté dans la construction du message.</li>
+        <li><strong>Marches, rassemblements</strong> — démonstration de force et visibilité.</li>
+      </ul>
+
+      <h2>5. Les événements</h2>
+      <ul>
+        <li>Journées mondiales ou thématiques.</li>
+        <li>Assemblées villageoises, conférences locales.</li>
+        <li>Lancements de campagne avec les autorités.</li>
+      </ul>
+
+      <h2>Choisir le bon canal</h2>
+      <table>
+        <tr><th>Public</th><th>Canal prioritaire</th></tr>
+        <tr><td>Zones rurales, faible alphabétisation</td><td>Radio locale, théâtre-forum, agents communautaires</td></tr>
+        <tr><td>Jeunes urbains connectés</td><td>Réseaux sociaux, vidéos courtes, influenceurs</td></tr>
+        <tr><td>Femmes au foyer</td><td>Causeries de quartier, radios, WhatsApp</td></tr>
+        <tr><td>Décideurs</td><td>Presse, plaidoyer direct, rapports</td></tr>
+        <tr><td>Diaspora</td><td>Réseaux sociaux, pétitions en ligne</td></tr>
+      </table>
+
+      <div class="callout">
+        <span class="callout-title">Conseil</span>
+        Ne misez jamais sur un seul canal. Une mobilisation solide
+        <strong>combine</strong> médias traditionnels, outils communautaires et
+        numérique, en fonction du public.
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 6 ===== -->
+    <section class="slide" data-index="5">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Chapitre 5</div>
+        <h1 class="slide-title">L'<span class="gold">évaluation</span> et la mesure d'impact</h1>
+      </div>
+
+      <p class="lead">
+        Une mobilisation sociale n'est pas un acte de foi : on doit pouvoir démontrer
+        qu'elle a produit des effets. L'évaluation permet de <strong>rendre compte</strong>,
+        d'<strong>ajuster</strong> et de <strong>capitaliser</strong>.
+      </p>
+
+      <h2>Pourquoi évaluer ?</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">📊</span>
+          <div class="card-title">Rendre compte</div>
+          <p class="card-text">Aux bailleurs, aux partenaires, aux autorités : montrer que les ressources ont été utiles.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔧</span>
+          <div class="card-title">Ajuster</div>
+          <p class="card-text">Repérer ce qui fonctionne, corriger ce qui ne marche pas, en cours de route.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📚</span>
+          <div class="card-title">Capitaliser</div>
+          <p class="card-text">Documenter les acquis et les leçons pour les projets futurs.</p>
+        </div>
+      </div>
+
+      <h2>Les 3 niveaux d'indicateurs</h2>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-label">Processus<br/><span style="color:var(--text-muted);font-weight:400;font-size:0.78rem;">Activités réalisées</span></div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-label">Résultats<br/><span style="color:var(--text-muted);font-weight:400;font-size:0.78rem;">Changements obtenus</span></div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-label">Impact<br/><span style="color:var(--text-muted);font-weight:400;font-size:0.78rem;">Changement durable</span></div>
+        </div>
+      </div>
+
+      <table>
+        <tr><th>Niveau</th><th>Exemples d'indicateurs</th></tr>
+        <tr><td>Processus</td><td>Nombre d'émissions diffusées, ateliers organisés, relais formés, affiches distribuées</td></tr>
+        <tr><td>Résultats</td><td>% de personnes sensibilisées, changements de comportement déclarés, adhésion aux messages</td></tr>
+        <tr><td>Impact</td><td>Baisse d'une maladie, amélioration d'un taux de scolarisation, évolution d'une loi</td></tr>
+      </table>
+
+      <h2>Les outils de collecte</h2>
+      <ul>
+        <li><strong>Enquêtes quantitatives</strong> — questionnaires, sondages, échantillons représentatifs.</li>
+        <li><strong>Entretiens</strong> — auprès des acteurs clés, des relais, des bénéficiaires.</li>
+        <li><strong>Focus groups</strong> — discussions de groupe ciblées pour comprendre les perceptions.</li>
+        <li><strong>Observation</strong> — suivi des comportements sur le terrain.</li>
+        <li><strong>Analyse des retombées médias</strong> — coupures de presse, mentions, partages.</li>
+      </ul>
+
+      <h2>Le cadre logique</h2>
+      <div class="callout">
+        <span class="callout-title">Outil clé</span>
+        Le <strong>cadre logique</strong> (ou matrice de projet) relie objectifs, activités,
+        résultats attendus et indicateurs. C'est le document de référence pour suivre
+        et évaluer une mobilisation. Il se construit dès la phase de planification.
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-title">Attention</span>
+        Évaluer uniquement le <strong>nombre d'affiches</strong> ou de <strong>posts</strong>
+        ne dit rien de l'impact réel. On mesure le changement, pas seulement l'activité.
+      </div>
+    </section>
+
+    <!-- ===== SLIDE 7 ===== -->
+    <section class="slide" data-index="6">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Chapitre 6</div>
+        <h1 class="slide-title"><span class="gold">Éthique</span>, limites et dérives</h1>
+      </div>
+
+      <p class="lead">
+        Mobiliser, c'est influencer. Ce pouvoir doit s'exercer avec responsabilité.
+        L'éthique n'est pas une option : c'est ce qui distingue une mobilisation
+        légitime d'une manipulation.
+      </p>
+
+      <h2>Les principes éthiques fondamentaux</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">✅</span>
+          <div class="card-title">Consentement</div>
+          <p class="card-text">Les personnes doivent adhérer librement et en connaissance de cause. Pas de pression, pas de chantage.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔍</span>
+          <div class="card-title">Transparence</div>
+          <p class="card-text">Dire qui parle, pour qui, avec quels financements. Pas de communication cachée.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">⚖️</span>
+          <div class="card-title">Respect des publics</div>
+          <p class="card-text">Ne pas instrumentaliser les vulnérables, ne pas mentir, ne pas effrayer sans raison.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔒</span>
+          <div class="card-title">Protection des données</div>
+          <p class="card-text">Respect du consentement et de la confidentialité des personnes touchées.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌱</span>
+          <div class="card-title">Responsabilité</div>
+          <p class="card-text">Ne pas promettre ce qui ne peut pas être tenu. Ne pas créer de fausses attentes.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🤝</span>
+          <div class="card-title">Inclusion</div>
+          <p class="card-text">Veiller à ne pas exclure des groupes (femmes, jeunes, minorités, personnes handicapées).</p>
+        </div>
+      </div>
+
+      <h2>Les limites d'une mobilisation</h2>
+      <ul>
+        <li><strong>La fatigue de la cible</strong> : trop de campagnes sur le même sujet épuisent l'attention.</li>
+        <li><strong>Les résistances culturelles</strong> : un message qui ne respecte pas les codes locaux est rejeté.</li>
+        <li><strong>L'effet de mode</strong> : la mobilisation retombe quand l'attention médiatique baisse.</li>
+        <li><strong>Le manque de pérennité</strong> : quand le projet s'arrête, tout s'arrête.</li>
+        <li><strong>Les inégalités d'accès</strong> : les outils numériques excluent ceux qui n'y ont pas accès.</li>
+      </ul>
+
+      <h2>Les dérives à éviter absolument</h2>
+      <div class="callout warn">
+        <span class="callout-title">La manipulation</span>
+        Utiliser la peur, la culpabilité ou la désinformation pour forcer l'adhésion.
+        C'est contraire à l'éthique et souvent contre-productif à long terme.
+      </div>
+      <div class="callout warn">
+        <span class="callout-title">L'astroturfing</span>
+        Créer de faux comptes, de faux avis ou de fausses coalitions pour simuler un
+        soutien populaire qui n'existe pas. Pratique trompeuse et condamnable.
+      </div>
+      <div class="callout warn">
+        <span class="callout-title">L'instrumentalisation</span>
+        Utiliser des personnes vulnérables comme faire-valoir d'une cause sans les
+        impliquer réellement ni les respecter.
+      </div>
+      <div class="callout warn">
+        <span class="callout-title">Le greenwashing / social washing</span>
+        Faire croire à un engagement sociétal ou écologique qui n'existe pas.
+        Détruit la confiance et expose l'organisation à des sanctions.
+      </div>
+
+      <h2>La mobilisation durable</h2>
+      <p>
+        Une mobilisation réussie ne s'arrête pas à la fin du financement. Elle
+        <strong>transfère</strong> les compétences aux acteurs locaux, <strong>renforce</strong>
+        les organisations de la société civile, <strong>ancre</strong> les changements
+        dans les normes et les pratiques. C'est la condition de l'impact durable.
+      </p>
+    </section>
+
+    <!-- ===== SLIDE 8 ===== -->
+    <section class="slide" data-index="7">
+      <div class="slide-header">
+        <div class="slide-eyebrow">Conclusion</div>
+        <h1 class="slide-title"><span class="gold">Récapitulatif</span> et mise en pratique</h1>
+      </div>
+
+      <p class="lead">
+        Vous voici au bout de ce cours. Voici les points essentiels à garder en tête,
+        et quelques conseils pour appliquer tout cela dès votre 2ᵉ année.
+      </p>
+
+      <h2>Les 10 points clés à retenir</h2>
+      <ol>
+        <li>La mobilisation sociale vise le <strong>changement social ou comportemental</strong>, pas seulement l'information.</li>
+        <li>Elle est <strong>participative</strong> : la communauté est actrice, pas spectatrice.</li>
+        <li>Elle repose sur une <strong>diversité d'acteurs</strong> : porteurs, communautés, relais, institutions, médias, partenaires.</li>
+        <li>Les <strong>relais communautaires</strong> sont souvent le maillon décisif.</li>
+        <li>Une campagne suit un <strong>cycle en 6 étapes</strong> : diagnostic, planification, conception, mise en œuvre, évaluation, capitalisation.</li>
+        <li>Il existe <strong>7 grandes stratégies</strong> : plaidoyer, sensibilisation, communautaire, médiatique, digitale, coalition, participative.</li>
+        <li>On <strong>combine</strong> plusieurs canaux selon le public : radio locale, réseaux sociaux, théâtre-forum, agents communautaires...</li>
+        <li>L'<strong>évaluation</strong> mesure le processus, les résultats et l'impact, pas seulement les activités.</li>
+        <li>L'<strong>éthique</strong> impose consentement, transparence, respect, protection des vulnérables.</li>
+        <li>Une mobilisation durable <strong>transfère</strong> et <strong>ancre</strong> les acquis au-delà du projet.</li>
+      </ol>
+
+      <h2>Trois erreurs classiques à éviter</h2>
+      <div class="callout warn">
+        <span class="callout-title">Erreur 1 — Aller directement au terrain</span>
+        Sauter le diagnostic et la planification, c'est risquer de rater la cible, de
+        choisir les mauvais canaux et de gaspiller les ressources.
+      </div>
+      <div class="callout warn">
+        <span class="callout-title">Erreur 2 — Ignorer les relais locaux</span>
+        Vouloir imposer un message « d'en haut » sans consulter les leaders
+        communautaires mène presque toujours à un rejet ou à des rumeurs.
+      </div>
+      <div class="callout warn">
+        <span class="callout-title">Erreur 3 — Confondre activités et résultats</span>
+        Compter les affiches, les posts ou les ateliers ne dit rien du changement réel.
+        Ce qui compte, c'est ce qui a bougé dans les comportements et les normes.
+      </div>
+
+      <h2>Mise en pratique : un mini-exercice</h2>
+      <p>
+        Choisissez une cause qui vous tient à cœur (santé, éducation, environnement,
+        droits des femmes, lutte contre les violences...). Puis, en une page, rédigez :
+      </p>
+      <ol>
+        <li><strong>Le diagnostic</strong> : quel est le problème ? Qui est concerné ? Quels sont les freins ?</li>
+        <li><strong>L'objectif SMART</strong> : que voulez-vous obtenir, de qui, en combien de temps ?</li>
+        <li><strong>Les cibles et les relais</strong> : qui sont les acteurs clés à impliquer ?</li>
+        <li><strong>La stratégie</strong> : parmi les 7, lesquelles choisissez-vous et pourquoi ?</li>
+        <li><strong>Les canaux</strong> : quels outils allez-vous mobiliser ?</li>
+        <li><strong>Les indicateurs</strong> : comment saurez-vous que ça a marché ?</li>
+      </ol>
+
+      <div class="callout">
+        <span class="callout-title">Conseil pour la 2ᵉ année</span>
+        Gardez ce mini-projet dans un coin de votre tête. Il peut devenir un excellent
+        sujet de dossier, de stage ou de mémoire. La mobilisation sociale est un
+        domaine où les recruteurs cherchent des profils capables de
+        <strong>comprendre le terrain</strong> et de <strong>faire agir</strong>.
+      </div>
+
+      <h2>Un dernier mot</h2>
+      <p>
+        La mobilisation sociale est l'une des formes les plus nobles de la communication :
+        elle met la parole, l'écoute et l'action collective au service du bien commun.
+        C'est un métier d'engagement, de patience et d'humilité — car on n'agit jamais
+        <em>sur</em> les gens, on agit toujours <em>avec</em> eux.
+      </p>
+      <p style="color:var(--gold-bright); font-weight:700;">
+        Bonne rentrée en 2ᵉ année. Vous avez toutes les cartes en main. ◆
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" disabled>← Revenir</button>
+  <div class="nav-progress" id="progress">1 / 8</div>
+  <button class="nav-btn primary" id="nextBtn">🔒 Quiz requis</button>
+</div>
 
 <script>
-  // ============ ÉTAT ============
-  const TOTAL_PAGES = 10;
-  let currentPage = 1;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const tocItems = Array.from(document.querySelectorAll('.toc-item'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const progress = document.getElementById('progress');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const resetBtn = document.getElementById('resetBtn');
 
-  const PAGE_TITLES = {
-    1: "01 · Introduction",
-    2: "02 · Définitions",
-    3: "03 · Théoriques",
-    4: "04 · Rôle dans la com.",
-    5: "05 · Acteurs",
-    6: "06 · Stratégies",
-    7: "07 · Cas",
-    8: "08 · Limites",
-    9: "09 · Conclusion",
-    10: "10 · Bibliographie"
-  };
+  let current = 0;
+  let quizPassed = slides.map(() => false);
 
-  // ============ RÉFÉRENCES ============
-  const $ = id => document.getElementById(id);
-  const pages = document.querySelectorAll('.page');
-  const drawerItems = document.querySelectorAll('.drawer-item');
-  const drawer = $('tocDrawer');
-  const overlay = $('tocOverlay');
-  const prevBtn = $('prevBtn');
-  const nextBtn = $('nextBtn');
-  const pageCurrent = $('pageCurrent');
-  const pageTitle = $('pageTitle');
+  /* ===== DONNÉES DES QUIZ ===== */
+  const quizzes = [
+    // Slide 1
+    [
+      { q: "La mobilisation sociale vise avant tout :",
+        options: ["À vendre un produit", "À créer une action collective et un changement social", "À divertir le public", "À faire de la publicité institutionnelle"],
+        correct: 1 },
+      { q: "La mobilisation sociale se distingue de la communication classique par :",
+        options: ["Son budget", "Son caractère participatif et collectif", "Sa durée uniquement", "Son canal"],
+        correct: 1 },
+      { q: "Quels sont les trois niveaux progressifs de la mobilisation ?",
+        options: ["Information, sensibilisation, action", "Diagnostic, stratégie, évaluation", "Print, web, TV", "Achat, vente, profit"],
+        correct: 0 },
+      { q: "Le but final d'une mobilisation sociale est :",
+        options: ["Informer seulement", "Le changement social ou comportemental", "Augmenter les ventes", "Recruter des adhérents"],
+        correct: 1 }
+    ],
+    // Slide 2
+    [
+      { q: "Les « relais communautaires » sont :",
+        options: ["Les financeurs du projet", "Les leaders d'opinion et personnes influentes dans la communauté", "Les concurrents", "Les journalistes uniquement"],
+        correct: 1 },
+      { q: "La communauté cible est :",
+        options: ["Le public que l'on veut mobiliser", "L'équipe projet", "Les sponsors", "Le gouvernement"],
+        correct: 0 },
+      { q: "Quel acteur apporte la caution officielle et institutionnelle ?",
+        options: ["Les bénévoles", "Les partenaires institutionnels", "Les concurrents", "Les passants"],
+        correct: 1 },
+      { q: "Pourquoi est-il essentiel d'impliquer les leaders communautaires ?",
+        options: ["Pour le budget", "Parce qu'ils ont la confiance de la communauté et facilitent l'adhésion", "Pour faire joli", "Pour éviter les médias"],
+        correct: 1 }
+    ],
+    // Slide 3
+    [
+      { q: "Quelle est la première étape du cycle d'une campagne ?",
+        options: ["Le déploiement", "L'analyse / diagnostic", "L'évaluation", "La diffusion"],
+        correct: 1 },
+      { q: "Des objectifs SMART sont :",
+        options: ["Flous et généraux", "Spécifiques, mesurables, atteignables, réalistes, temporels", "Uniquement financiers", "Secrets"],
+        correct: 1 },
+      { q: "La capitalisation sert à :",
+        options: ["Archiver et transférer les acquis et leçons apprises", "Supprimer les données", "Vendre le projet", "Ne rien faire"],
+        correct: 0 },
+      { q: "À quel moment intervient l'évaluation ?",
+        options: ["Jamais", "Uniquement au début", "Tout au long du projet et à la fin", "Seulement en cas d'échec"],
+        correct: 2 }
+    ],
+    // Slide 4
+    [
+      { q: "Le plaidoyer (advocacy) cible prioritairement :",
+        options: ["Les décideurs politiques et institutionnels", "Les enfants", "Les machines", "Les concurrents"],
+        correct: 0 },
+      { q: "Une coalition est :",
+        options: ["Une compétition entre organisations", "Une alliance d'organisations autour d'une cause commune", "Une publicité", "Un budget"],
+        correct: 1 },
+      { q: "L'approche participative signifie :",
+        options: ["Décider à la place de la communauté", "Impliquer la communauté dans la conception et la mise en œuvre", "Ignorer la communauté", "Imposer des messages"],
+        correct: 1 },
+      { q: "La mobilisation digitale utilise notamment :",
+        options: ["Les réseaux sociaux et pétitions en ligne", "Uniquement la télévision", "Uniquement des affiches", "Aucun média"],
+        correct: 0 }
+    ],
+    // Slide 5
+    [
+      { q: "En zones rurales, le média le plus efficace est souvent :",
+        options: ["La radio communautaire", "TikTok", "Netflix", "La presse écrite nationale"],
+        correct: 0 },
+      { q: "Le théâtre-forum est un outil :",
+        options: ["De divertissement uniquement", "De sensibilisation participative par le jeu et le débat", "De vente", "De financement"],
+        correct: 1 },
+      { q: "Un agent communautaire ou pair éducateur sert à :",
+        options: ["Collecter des impôts", "Relayer le message au sein de la communauté, de pair à pair", "Remplacer les médias", "Vendre des produits"],
+        correct: 1 },
+      { q: "WhatsApp et SMS sont utiles parce que :",
+        options: ["Ils sont accessibles et largement utilisés", "Ils sont chers", "Ils ne fonctionnent pas", "Ils sont confidentiels"],
+        correct: 0 }
+    ],
+    // Slide 6
+    [
+      { q: "L'évaluation permet de :",
+        options: ["Rendre compte, ajuster et capitaliser", "Ne rien faire", "Supprimer des données", "Dépenser plus"],
+        correct: 0 },
+      { q: "Un indicateur de résultat mesure :",
+        options: ["Les activités réalisées", "Les changements obtenus (comportements, adhésion)", "Le nombre d'employés", "Le budget"],
+        correct: 1 },
+      { q: "Le focus group est :",
+        options: ["Une discussion de groupe ciblée", "Une publicité", "Un budget", "Un outil de PAO"],
+        correct: 0 },
+      { q: "Le cadre logique sert à :",
+        options: ["Structurer objectifs, activités, résultats et indicateurs", "Faire de la musique", "Dessiner", "Ne rien faire"],
+        correct: 0 }
+    ],
+    // Slide 7
+    [
+      { q: "L'éthique en mobilisation exige :",
+        options: ["Le consentement et le respect des personnes", "La manipulation", "Le secret total", "Aucune règle"],
+        correct: 0 },
+      { q: "L'astroturfing consiste à :",
+        options: ["Créer de faux soutiens pour simuler une mobilisation", "Faire du théâtre", "Collecter des fonds", "Organiser une marche"],
+        correct: 0 },
+      { q: "Une dérive fréquente en mobilisation est :",
+        options: ["Écouter la communauté", "Manipuler ou instrumentaliser les publics", "Évaluer", "Informer"],
+        correct: 1 },
+      { q: "La durabilité d'une mobilisation signifie :",
+        options: ["Un effet durable au-delà du projet", "Un effet de mode", "Rien", "Un budget élevé"],
+        correct: 0 }
+    ],
+    // Slide 8
+    [
+      { q: "La mobilisation sociale est avant tout :",
+        options: ["Une action collective pour le changement", "Un slogan publicitaire", "Une publicité", "Un budget"],
+        correct: 0 },
+      { q: "Les grandes étapes du cycle sont :",
+        options: ["Diagnostic, planification, mise en œuvre, évaluation", "Acheter, vendre", "Publier, liker", "Rien"],
+        correct: 0 },
+      { q: "Pour une campagne réussie, il faut :",
+        options: ["Impliquer les acteurs locaux et les leaders", "Tout imposer d'en haut", "Ignorer les médias", "Ne pas évaluer"],
+        correct: 0 },
+      { q: "L'éthique impose de :",
+        options: ["Respecter les personnes et ne pas manipuler", "Tout faire pour le résultat", "Mentir", "Rien"],
+        correct: 0 }
+    ]
+  ];
 
-  // ============ NAVIGATION ENTRE PAGES ============
-  function goToPage(num, scroll = true) {
-    if (num < 1 || num > TOTAL_PAGES) return;
+  /* ===== GÉNÉRATION DES QUIZ ===== */
+  function generateQuizzes() {
+    quizzes.forEach((quiz, slideIndex) => {
+      const slide = slides[slideIndex];
+      const quizEl = document.createElement('div');
+      quizEl.className = 'quiz';
+      quizEl.dataset.slide = slideIndex;
 
-    // Toggle pages
-    pages.forEach(p => p.classList.remove('active'));
-    const target = document.querySelector(`.page[data-page="${num}"]`);
-    if (target) target.classList.add('active');
+      let html = `
+        <div class="quiz-header">
+          <div class="quiz-title">📝 Quiz de fin de chapitre</div>
+          <div class="quiz-progress">
+            ${quiz.map(() => '<div class="quiz-dot"></div>').join('')}
+            <span class="quiz-count">0 / ${quiz.length}</span>
+          </div>
+        </div>
+      `;
 
-    currentPage = num;
+      quiz.forEach((q, qi) => {
+        html += `
+          <div class="question" data-q="${qi}" data-correct="${q.correct}">
+            <div class="question-text">${qi + 1}. ${q.q}</div>
+            <div class="options">
+              ${q.options.map((opt, oi) => `
+                <button class="option" data-value="${oi}" type="button">
+                  <span class="opt-letter">${String.fromCharCode(65 + oi)}</span>
+                  <span class="opt-text">${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
 
-    // Update UI
-    pageCurrent.textContent = num;
-    pageTitle.textContent = PAGE_TITLES[num] || '';
+      const isLast = slideIndex === slides.length - 1;
+      html += `<div class="quiz-locked">🔒 Répondez correctement aux ${quiz.length} questions pour ${isLast ? 'terminer le cours' : 'débloquer la suite'}.</div>`;
 
-    prevBtn.disabled = (num === 1);
-    nextBtn.disabled = (num === TOTAL_PAGES);
+      quizEl.innerHTML = html;
+      slide.appendChild(quizEl);
 
-    // Update drawer active state
-    drawerItems.forEach(item => {
-      item.classList.toggle('active', parseInt(item.dataset.page) === num);
+      quizEl.querySelectorAll('.option').forEach(opt => {
+        opt.addEventListener('click', () => handleOptionClick(opt, quizEl));
+      });
     });
-
-    // Scroll
-    if (scroll) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Close drawer if open
-    closeDrawer();
   }
 
-  // ============ DRAWER ============
-  function openDrawer() {
-    drawer.classList.add('open');
-    overlay.classList.add('show');
-    document.body.style.overflow = 'hidden';
-  }
+  function handleOptionClick(opt, quizEl) {
+    const question = opt.closest('.question');
+    if (question.classList.contains('correct')) return;
 
-  function closeDrawer() {
-    drawer.classList.remove('open');
-    overlay.classList.remove('show');
-    document.body.style.overflow = '';
-  }
+    const correct = parseInt(question.dataset.correct);
+    const value = parseInt(opt.dataset.value);
 
-  // ============ EVENT LISTENERS ============
-  $('tocButton').addEventListener('click', openDrawer);
-  $('tocClose').addEventListener('click', closeDrawer);
-  overlay.addEventListener('click', closeDrawer);
-
-  drawerItems.forEach(item => {
-    item.addEventListener('click', (e) => {
-      e.preventDefault();
-      goToPage(parseInt(item.dataset.page));
-    });
-  });
-
-  prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
-  nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
-
-  // ============ CLAVIER ============
-  document.addEventListener('keydown', (e) => {
-    const drawerOpen = drawer.classList.contains('open');
-
-    if (e.key === 'Escape') {
-      if (drawerOpen) closeDrawer();
-      return;
-    }
-
-    if (drawerOpen) return; // Ne pas naviguer quand le drawer est ouvert
-
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      goToPage(currentPage - 1);
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      goToPage(currentPage + 1);
-    }
-  });
-
-  // ============ BACK TO TOP ============
-  const backTop = $('backTop');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 400) {
-      backTop.classList.add('show');
+    if (value === correct) {
+      opt.classList.add('correct');
+      question.classList.add('correct');
+      question.querySelectorAll('.option').forEach(o => o.disabled = true);
+      updateQuizProgress(quizEl);
+      if (isQuizComplete(quizEl)) markQuizPassed(quizEl);
     } else {
-      backTop.classList.remove('show');
+      opt.classList.add('wrong');
+      setTimeout(() => opt.classList.remove('wrong'), 600);
     }
-  });
-  backTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  }
 
-  // ============ INITIALISATION ============
-  function init() {
-    // Set initial state
-    pageCurrent.textContent = '1';
-    pageTitle.textContent = PAGE_TITLES[1];
-    prevBtn.disabled = true;
-    nextBtn.disabled = (TOTAL_PAGES === 1);
+  function updateQuizProgress(quizEl) {
+    const questions = quizEl.querySelectorAll('.question');
+    const total = questions.length;
+    const correct = quizEl.querySelectorAll('.question.correct').length;
+    quizEl.querySelectorAll('.quiz-dot').forEach((dot, i) => {
+      dot.classList.toggle('correct', i < correct);
+    });
+    quizEl.querySelector('.quiz-count').textContent = `${correct} / ${total}`;
+  }
 
-    drawerItems.forEach(item => {
-      item.classList.toggle('active', parseInt(item.dataset.page) === 1);
+  function isQuizComplete(quizEl) {
+    const questions = quizEl.querySelectorAll('.question');
+    return quizEl.querySelectorAll('.question.correct').length === questions.length;
+  }
+
+  function markQuizPassed(quizEl) {
+    const slideIndex = parseInt(quizEl.dataset.slide);
+    quizPassed[slideIndex] = true;
+    const locked = quizEl.querySelector('.quiz-locked');
+    if (slideIndex === slides.length - 1) {
+      locked.textContent = '🎉 Quiz final validé ! Vous avez terminé le cours.';
+    } else {
+      locked.textContent = '✓ Quiz validé ! Vous pouvez passer à la suite.';
+    }
+    locked.classList.add('passed');
+    updateToc();
+    saveState();
+    if (slideIndex === current) updateNav();
+  }
+
+  function restoreQuizUI(quizEl, slideIndex) {
+    quizEl.querySelectorAll('.question').forEach(q => {
+      q.classList.add('correct');
+      const correct = parseInt(q.dataset.correct);
+      q.querySelectorAll('.option').forEach((o, i) => {
+        o.disabled = true;
+        if (i === correct) o.classList.add('correct');
+      });
+    });
+    updateQuizProgress(quizEl);
+    const locked = quizEl.querySelector('.quiz-locked');
+    if (slideIndex === slides.length - 1) {
+      locked.textContent = '🎉 Quiz final validé ! Vous avez terminé le cours.';
+    } else {
+      locked.textContent = '✓ Quiz validé ! Vous pouvez passer à la suite.';
+    }
+    locked.classList.add('passed');
+  }
+
+  /* ===== TOC & NAV ===== */
+  function updateToc() {
+    tocItems.forEach((item, i) => {
+      const accessible = i === 0 || quizPassed[i - 1];
+      item.classList.toggle('locked', !accessible);
+      item.classList.toggle('passed', quizPassed[i]);
     });
   }
 
-  init();
+  function updateNav() {
+    prevBtn.disabled = current === 0;
+    const isLast = current === slides.length - 1;
+    const quizOk = quizPassed[current];
+    nextBtn.disabled = isLast || !quizOk;
+    if (isLast) {
+      nextBtn.innerHTML = quizOk ? '🎉 Terminé' : '🔒 Quiz requis';
+    } else if (!quizOk) {
+      nextBtn.innerHTML = '🔒 Quiz requis';
+    } else {
+      nextBtn.innerHTML = 'Suivant →';
+    }
+    progress.textContent = `${current + 1} / ${slides.length}`;
+  }
+
+  function goTo(index) {
+    if (index < 0 || index >= slides.length) return;
+    if (index > 0 && !quizPassed[index - 1]) return;
+    slides[current].classList.remove('active');
+    tocItems[current].classList.remove('active');
+    current = index;
+    slides[current].classList.add('active');
+    tocItems[current].classList.add('active');
+    updateNav();
+    updateToc();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    closeSidebar();
+  }
+
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+  }
+
+  /* ===== PERSISTANCE ===== */
+  function saveState() {
+    try {
+      localStorage.setItem('mobilisation_course_state', JSON.stringify({ quizPassed }));
+    } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem('mobilisation_course_state');
+      if (saved) {
+        const state = JSON.parse(saved);
+        if (Array.isArray(state.quizPassed) && state.quizPassed.length === slides.length) {
+          quizPassed = state.quizPassed;
+          slides.forEach((slide, i) => {
+            if (quizPassed[i]) {
+              const quizEl = slide.querySelector('.quiz');
+              if (quizEl) restoreQuizUI(quizEl, i);
+            }
+          });
+        }
+      }
+    } catch (e) {}
+  }
+
+  /* ===== ÉVÉNEMENTS ===== */
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  tocItems.forEach((item, i) => {
+    item.addEventListener('click', () => {
+      if (item.classList.contains('locked')) return;
+      goTo(i);
+    });
+  });
+
+  menuBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+  });
+  overlay.addEventListener('click', closeSidebar);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' && !prevBtn.disabled) goTo(current - 1);
+    if (e.key === 'ArrowRight' && !nextBtn.disabled) goTo(current + 1);
+  });
+
+  resetBtn.addEventListener('click', () => {
+    if (confirm('Réinitialiser tout le cours ? Votre progression sera perdue.')) {
+      try { localStorage.removeItem('mobilisation_course_state'); } catch (e) {}
+      location.reload();
+    }
+  });
+
+  /* ===== INIT ===== */
+  generateQuizzes();
+  loadState();
+  updateToc();
+  updateNav();
 </script>
 </body>
 </html>
